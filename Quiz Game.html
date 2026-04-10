@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Master</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- TOP BAR -->
+      <div class="top-bar">
+        <div class="logo">Quiz<em>Master</em></div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+      </div>
+
+      <!-- SCREEN 1 · START -- visible by default when the page opens. -->
+      <div id="start-screen">
+        <div class="card">
+          <div class="start-icon">🧠</div>
+          <h1 class="start-title">Ready to be tested?</h1>
+          <p class="start-subtitle">
+            Answer 8 fun general knowledge questions.<br />
+            Pick the right option and rack up points!
+          </p>
+          <div class="info-pills">
+            <span class="pill">8 questions</span>
+            <span class="pill">Multiple choice</span>
+            <span class="pill">No time limit</span>
+          </div>
+          <button class="primary-btn" id="startBtn">Start quiz →</button>
+        </div>
+      </div>
+
+      <!-- SCREEN 2 · QUIZ -- Hidden at first — shown when Start is clicked -->
+      <div id="quiz-screen" class="hidden">
+        <div class="progress-row">
+          <span class="q-counter" id="qCounter">Qusetion 1 of 8</span>
+          <span class="score-pill" id="scorePill">0 pts</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <div class="card">
+          <p class="question-text" id="questionText"></p>
+
+          <div class="options">
+            <button class="option-btn" id="btn0" onclick="pickAnswer(0)">
+              <span class="letter">A</span>
+              <span id="opt0"></span>
+            </button>
+            <button class="option-btn" id="btn1" onclick="pickAnswer(1)">
+              <span class="letter">B</span>
+              <span id="opt1"></span>
+            </button>
+            <button class="option-btn" id="btn2" onclick="pickAnswer(2)">
+              <span class="letter">C</span>
+              <span id="opt2"></span>
+            </button>
+            <button class="option-btn" id="btn3" onclick="pickAnswer(3)">
+              <span class="letter">D</span>
+              <span id="opt3"></span>
+            </button>
+          </div>
+
+          <p class="feedback" id="feedback"></p>
+        </div>
+
+        <div class="next-row">
+          <button class="primary-btn hidden-btn" id="nextBtn" onclick="goToNext()">
+            Next question →
+          </button>
+        </div>
+      </div>
+
+      <!-- SCREEN 3 · RESULT — Hidden at first — shown after last question. -->
+      <div id="result-screen" class="hidden">
+        <div class="card">
+          <div class="result-icon" id="resultIcon">🏆</div>
+          <h2 class="result-title">Quiz complete!</h2>
+          <div class="result-score"><span id="finalScore">0</span><span> / 8</span></div>
+          <p class="result-message" id="resultMessage"></p>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-number green" id="statCorrect">0</div>
+              <div class="stat-label">Correct</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number red" id="statWrong">0</div>
+              <div class="stat-label">Wrong</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number" id="statPct">0%</div>
+              <div class="stat-label">Score</div>
+            </div>
+          </div>
+
+          <button class="primary-btn" onclick="restartQuiz()">Play again</button>
+        </div>
+      </div>
+
+    </div>
+    <!-- end app. -->
+
+    <script src="script.js"></script>
+  </body>
+</html>

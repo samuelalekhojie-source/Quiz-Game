@@ -1,0 +1,478 @@
+/* ———— COLOUR SCHEMES — light mode defaults ———— */
+
+:root {
+  --bg: #f5f0e8;
+  --surface: #fffdf8;
+  --surface2: #ede8df;
+  --border: #d8d1c4;
+  --text: #1a1714;
+  --text-muted: #7a7469;
+  --accent: #c0392b;
+  --accent-hover: #96281b;
+  --accent-soft: #fae8e6;
+  --correct-bg: #eaf5ec;
+  --correct-bd: #2e7d32;
+  --correct-tx: #1b5e20;
+  --wrong-bg: #fdecea;
+  --wrong-bd: #c62828;
+  --wrong-tx: #b71c1c;
+}
+
+/* ———— COLOUR SCHEMES — dark mode overrides ———— */
+
+[data-theme="dark"] {
+  --bg: #111010;
+  --surface: #1c1b1a;
+  --surface2: #252422;
+  --border: #333230;
+  --text: #f0ebe3;
+  --text-muted: #8a8480;
+  --accent: #e05544;
+  --accent-hover: #ff6b5b;
+  --accent-soft: #2c1a18;
+  --correct-bg: #0d2110;
+  --correct-bd: #388e3c;
+  --correct-tx: #81c784;
+  --wrong-bg: #200e0e;
+  --wrong-bd: #c62828;
+  --wrong-tx: #ef9a9a;
+}
+
+/* ———— BASE RESET ———— */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition: background 0.25s, color 0.25s;
+}
+
+/* ———— APP WRAPPER ———— */
+
+.app {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* ———— TOP BAR  (logo + dark mode toggle) ———— */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  font-family: "DM Serif Display", serif;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+.logo em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+/* ———— the little pill that switches light / dark ———— */
+.theme-toggle {
+  width: 44px;
+  height: 26px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.25s;
+}
+
+/* ———— the circle that slides inside the pill ———— */
+
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 50%;
+  top: 50%;
+  left: 3px;
+  transform: translateY(-50%);
+  transition: left 0.25s;
+}
+
+/* ———— slide the circle to the right in dark mode ———— */
+
+[data-theme="dark"] .theme-toggle::after {
+  left: 19px;
+}
+
+/* ———— CARD  (shared style for all three screens) ———— */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: background 0.25s;
+  animation: fadeUp 0.3s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ———— SCREEN VISIBILITY HELPER — JavaScript adds/removes .hidden to switch between the three screens. ———— */
+
+.hidden {
+  display: none;
+}
+
+/* ———— SCREEN 1 — START SCREEN ———— */
+
+#start-screen {
+  text-align: center;
+}
+
+.start-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.start-title {
+  font-family: "DM Serif Display", serif;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.start-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* ———— info pills row ———— */
+
+.info-pills {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.pill {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+/* ———— SCREEN 2 — QUIZ SCREEN ———— */
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.q-counter {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.score-pill {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.progress-track {
+  height: 4px;
+  background: var(--border);
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.question-text {
+  font-family: "DM Serif Display", serif;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.option-btn.correct {
+  background: var(--correct-bg);
+  border-color: var(--correct-bd);
+  color: var(--correct-tx);
+}
+
+.option-btn.correct .letter {
+  background: var(--correct-bd);
+  border-color: var(--correct-bd);
+  color: #fff;
+}
+
+.option-btn.wrong {
+  background: var(--wrong-bg);
+  border-color: var(--wrong-bd);
+  color: var(--wrong-tx);
+}
+
+.option-btn.wrong .letter {
+  background: var(--wrong-bd);
+  border-color: var(--wrong-bd);
+  color: #fff;
+}
+
+.feedback {
+  min-height: 22px;
+  margin-top: 1rem;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.feedback.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.feedback.correct-msg {
+  color: var(--correct-bd);
+}
+
+.feedback.wrong-msg {
+  color: var(--wrong-bd);
+}
+
+.next-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
+/* ———— SCREEN 3 — RESULT SCREEN ———— */
+
+#result-screen {
+  text-align: center;
+}
+
+.result-icon {
+  font-size: 3.5rem;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.result-title {
+  font-family: "DM Serif Display", serif;
+  font-size: 1.8rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.result-score {
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1;
+  margin: 0.5rem 0;
+}
+
+.result-score span {
+  font-size: 1.4rem;
+  color: var(--text-muted);
+}
+
+.result-message {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 300px;
+  margin: 0.5rem auto 1.5rem;
+}
+
+.stats-row {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.stat-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem 1.25rem;
+  min-width: 100px;
+}
+
+.stat-number {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.stat-number.green {
+  color: var(--correct-bd);
+}
+
+.stat-number.red {
+  color: var(--wrong-bd);
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* ———— SHARED BUTTON STYLE ———— */
+
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1.6rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.02em;
+}
+
+.primary-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.primary-btn:active {
+  transform: scale(0.97);
+}
+
+/* ———— next button starts invisible ———— */
+
+.primary-btn.hidden-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ———— RESPONSIVE ———— */
+
+@media (max-width: 480px) {
+  .card {
+    padding: 1.4rem;
+  }
+  .question-text {
+    font-size: 1.1rem;
+  }
+  .stats-row {
+    gap: 0.5rem;
+  }
+  .stat-box {
+    min-width: 85px;
+    padding: 0.7rem 0.8rem;
+  }
+}
+
+
+
